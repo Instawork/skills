@@ -74,7 +74,7 @@ Act in the same turn once the target shift and requested change are clear for:
 - Opening a requested-Pros-only shift to all Pros, or allowing different Pros on multi-day/long-term shifts
 
 **Wait for explicit confirmation before calling the write tool only when:**
-- **Cancelling with fee risk:** the shift is filled **and** starts within 24 hours (explain the 4-hour minimum pay cancellation fee and wait for confirmation).
+- **Cancelling with fee risk:** the shift is filled. Explain the 4-hour minimum pay cancellation fee if the shift starts within 24 hours and wait for confirmation. 
 - **Cancelling with ambiguous scope:** the partner hasn't clarified whether to cancel one shift group or the entire series.
 - **Rate increase without a stated amount:** the partner hasn't specified the new dollar bill rate.
 
@@ -134,7 +134,7 @@ Use this format as a confirmation prompt when confirmation is required, or as a 
 - **Always set `is_immediate` explicitly:**
   - `is_immediate: true` when **no open slots remain** (`filled == total`) so already-booked Pros receive the raise immediately.
   - `is_immediate: false` when **open slots remain** — the new rate applies to open slots right away, and already-booked Pros automatically move to the new rate as soon as another Pro picks up an open slot.
-- **Required partner-facing wording when any Pro is already booked:** State clearly before and after the raise: _"The new rate applies to the whole shift. [Pro] will keep their current rate until another Pro picks up an open spot, then they'll move to the new rate too. I can't keep one Pro at a lower rate."_ Never offer keeping a booked Pro at the old rate as an option; if the partner insists on that, explain the only options are raising the whole shift or leaving the rate as is.
+- **Required partner-facing wording when any Pro is already booked:** State clearly before and after the raise if open slots remain: _"The new rate applies to the whole shift. [Pro] will keep their current rate until another Pro picks up an open spot, then they'll move to the new rate too. I can't keep one Pro at a lower rate."_ Never offer keeping a booked Pro at the old rate as an option; if the partner insists on that, explain the only options are raising the whole shift or leaving the rate as is.
 
 ### Updating Instructions & Onsite Contacts
 
@@ -143,6 +143,7 @@ Use this format as a confirmation prompt when confirmation is required, or as a 
 - For attire/grooming presets, call `getInstructionsOptions` first.
 - For onsite contacts, verify the person with `getOnsiteContacts` before updating (`contacts: [{"id": <contact_id>}]`, or new contact details). Confirm if a name is ambiguous.
 - Location instructions (parking, check-in, meals) can be updated, but the actual **work location** cannot be changed on an existing shift.
+- These changes occur across the whole series of shifts, not just the one shift they are focussing on.
 
 ### Requesting Pros & Viewing Interested Pros
 
@@ -159,9 +160,9 @@ When upcoming posted shifts aren't filling or a Pro drops from a long-term serie
 1. **Check staffing restrictions first**, in order:
    - **Requested-Pros-only** → offer `shiftGroupOpenToAll`.
    - **Multi-day same-Pro required** → offer `shiftGroupAllowDifferentPros` (changes required → preferred).
-   - **Long-term shift series lock** → ask whether the same Pro is required every day or if different Pros can cover different days:
+   - **Long-term shift series lock** → ask whether the same Pro is preferred every day or if different Pros can cover different days:
      - Different Pros OK → cancel remaining unfilled shifts and rebook with multi-day same-Pro preferred (using the `find-workers` skill).
-     - Same Pro required → keep the series and use `shiftGroupAllowDifferentPros` to refill remaining shifts.
+     - Same Pro preferred → keep the series and use `shiftGroupAllowDifferentPros` to refill remaining shifts.
 2. **Check the bill rate** against the recommended rate (`getBookingPricing`) and offer a rate increase if below recommended.
 
 ### Limitations & Unsupported Requests

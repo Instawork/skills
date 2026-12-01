@@ -18,6 +18,19 @@ Use this skill to:
 > [!NOTE]
 > Only USA and Canada are supported. Long-term staffing and permanent positions are not supported.
 
+### manage-shifts
+
+Guides managing already-booked shifts on the Instawork platform for business partners via the Instawork Partner MCP server.
+
+Use this skill to:
+
+- Search upcoming or past shifts and look up assigned workers
+- Cancel or partially cancel shifts
+- Edit shift times and break lengths
+- Add worker slots or increase bill rates
+- Update attire, duties, location instructions, or onsite contacts
+- Request specific Pros or roster lists, view interested Pros, and troubleshoot unfilled shifts
+
 ## Getting Started
 
 ### Prerequisites
